@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hangman - Partie</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<h1 style="text-align:center;">Jeu du pendu</h1>
+
+<div class="container">
+
+    
+    <div class="card">
+        {{if eq .Mode "solo"}}
+            <p><strong>Joueur :</strong> {{.Player}}</p>
+        {{else}}
+            <p><strong>Joueur qui devine :</strong> {{.Guesser}}</p>
+            <p><strong>Mot choisi par :</strong> {{.Writer}}</p>
+        {{end}}
+        <p><strong>Difficulté :</strong> {{.Difficulty}}</p>
+        <p><strong>Vies restantes :</strong> {{.Lives}}</p>
+        <p><strong>Erreurs :</strong> {{.WrongGuesses}}</p>
+    </div>
+
+    <div class="card" style="text-align:center;">
+        <h2>Le pendu</h2>
+        <img src="/static/img/hangman{{.WrongGuesses}}.png" 
+             alt="Pendu" 
+             style="max-width:200px;">
+    </div>
+
+    
+    <div class="card">
+        <h2>Mot à deviner</h2>
+        <p style="font-size:2rem; letter-spacing:0.5rem;">
+            {{.HiddenWord}}
+        </p>
+    </div>
+    <div class="card">
+        <h3>Lettres déjà essayées</h3>
+        <p>{{range .LettersTried}}{{.}} {{end}}</p>
+    </div>
+
+    {{if .LastMessage}}
+    <div class="card">
+        <p><strong>{{.LastMessage}}</strong></p>
+    </div>
+    {{end}}
+
+    <div class="card">
+        <form action="/guess" method="POST">
+            <label>Proposer une lettre ou un mot :</label>
+            <input type="text" name="guess" required maxlength="30">
+            <button type="submit" class="btn-primary">Valider</button>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>

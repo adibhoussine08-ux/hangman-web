@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Fin de la partie</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Fin de la partie</h1>
+</header>
+
+<main class="container">
+    <section class="card">
+        {{if .Game.IsWin}}
+            <p class="final-message success">{{.FinalMessage}}</p>
+        {{else}}
+            <p class="final-message fail">{{.FinalMessage}}</p>
+        {{end}}
+
+        <p>Le mot était : <strong>{{.Game.TargetWord}}</strong></p>
+
+        {{if eq .Game.Mode "solo"}}
+            <p>Joueur : <strong>{{.Game.Player}}</strong></p>
+        {{else}}
+            <p>Joueur qui devinait : <strong>{{.Game.Guesser}}</strong></p>
+            <p>Joueur qui a choisi le mot : <strong>{{.Game.Writer}}</strong></p>
+        {{end}}
+
+        <p>Vies restantes : <strong>{{.Game.Lives}}</strong></p>
+        <p>Erreurs : <strong>{{.Game.WrongGuesses}}</strong></p>
+        <p>Durée de la partie : <strong>{{.FormattedDuration}}</strong></p>
+    </section>
+
+    <section class="actions">
+        <a href="/" class="btn-primary">Rejouer</a>
+        <a href="/scores" class="btn-secondary">Voir les scores</a>
+    </section>
+</main>
+
+<footer>
+    <p>Pendu Golang – Fin de partie</p>
+</footer>
+</body>
+</html>

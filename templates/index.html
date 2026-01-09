@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Hangman - Accueil</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Jeu du pendu - Golang</h1>
+</header>
+
+<main class="container">
+    <section class="card">
+        <h2>Démarrer une partie</h2>
+
+        <form action="/start" method="POST" class="form">
+            <div class="form-group">
+                <label for="pseudo">Pseudo joueur principal :</label>
+                <input type="text" id="pseudo" name="pseudo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="mode">Mode de jeu :</label>
+                <select id="mode" name="mode">
+                    <option value="solo">Solo (mot aléatoire)</option>
+                    <option value="duo">2 joueurs (mot choisi)</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="duo-field" style="display:none">
+                <label for="pseudo2">Pseudo deuxième joueur :</label>
+                <input type="text" id="pseudo2" name="pseudo2">
+            </div>
+
+            <div class="form-group">
+                <label for="difficulty">Difficulté :</label>
+                <select id="difficulty" name="difficulty">
+                    <option value="easy">Facile</option>
+                    <option value="medium" selected>Moyen</option>
+                    <option value="hard">Difficile</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary">Commencer</button>
+        </form>
+
+        <p>
+            <a href="/scores">Voir le tableau des scores</a>
+        </p>
+    </section>
+</main>
+
+<footer>
+    <p>Projet - Jeu du pendu Golang</p>
+</footer>
+
+<script>
+document.getElementById('mode').addEventListener('change', function () {
+    const duoField = document.getElementById('duo-field');
+    if (this.value === 'duo') {
+        duoField.style.display = 'block';
+    } else {
+        duoField.style.display = 'none';
+    }
+});
+</script>
+</body>
+</html>

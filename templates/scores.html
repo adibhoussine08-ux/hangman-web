@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau des scores</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header>
+    <h1>Tableau des scores</h1>
+</header>
+
+<main class="container">
+    <section class="card">
+        {{if .}}
+        <table class="score-table">
+            <thead>
+                <tr>
+                    <th>Joueur</th>
+                    <th>Mode</th>
+                    <th>Difficulté</th>
+                    <th>Mot</th>
+                    <th>Victoire ?</th>
+                    <th>Erreurs</th>
+                    <th>Durée (s)</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{range .}}
+                <tr>
+                    <td>{{.Player}}</td>
+                    <td>{{.Mode}}</td>
+                    <td>{{.Difficulty}}</td>
+                    <td>{{.Word}}</td>
+                    <td>{{if .Won}}Oui{{else}}Non{{end}}</td>
+                    <td>{{.Errors}}</td>
+                    <td>{{.Duration}}</td>
+                    <td>{{.Date}}</td>
+                </tr>
+                {{end}}
+            </tbody>
+        </table>
+        {{else}}
+        <p>Aucun score enregistré pour le moment.</p>
+        {{end}}
+
+        <p><a href="/" class="btn-primary">Retour à l'accueil</a></p>
+    </section>
+</main>
+
+<footer>
+    <p>Pendu Golang – Scores</p>
+</footer>
+</body>
+</html>
