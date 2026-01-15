@@ -4,9 +4,10 @@ Le joueur peut jouer en solo (mot aléatoire selon la difficulté) ou en duo (mo
 
 Lancer le projet
 go run main.go words.go score.go
+go run .
 
 Structure du projet
-hangman-web/
+hangman/
 │
 ├── main.go
 ├── words.go
